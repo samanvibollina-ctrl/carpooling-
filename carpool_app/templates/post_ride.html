@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="auth-panel">
+    <div>
+        <p class="eyebrow">Offer a seat</p>
+        <h1>Post a ride for other commuters.</h1>
+    </div>
+    <form method="POST" class="form-card">
+        <label>
+            From
+            <input type="text" name="from_location" placeholder="Starting location" required>
+        </label>
+        <label>
+            To
+            <input type="text" name="to_location" placeholder="Destination" required>
+        </label>
+        <label>
+            Date
+            <input type="date" name="ride_date" required>
+        </label>
+        <label>
+            Time
+            <input type="time" name="ride_time" required>
+        </label>
+        <label>
+            Seats
+            <input type="number" name="seats" min="1" max="8" required>
+        </label>
+        <label>
+            Price per seat
+            <input type="number" name="price" min="0" required>
+        </label>
+        <button type="submit">Post Ride</button>
+    </form>
+</section>
+{% endblock %}

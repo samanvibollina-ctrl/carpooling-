@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="auth-panel">
+    <div>
+        <p class="eyebrow">Welcome back</p>
+        <h1>Sign in to find your next shared ride.</h1>
+    </div>
+    <form method="POST" class="form-card">
+        <label>
+            Email address
+            <input type="email" name="email" placeholder="you@example.com" required>
+        </label>
+        <label>
+            Password
+            <input type="password" name="password" placeholder="Your password" required>
+        </label>
+        <button type="submit">Sign In</button>
+        <p>New here? <a href="{{ url_for('signup') }}">Create an account</a></p>
+    </form>
+</section>
+{% endblock %}

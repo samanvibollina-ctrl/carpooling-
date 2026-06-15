@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-header">
+    <div>
+        <p class="eyebrow">Find rides</p>
+        <h1>Available carpools</h1>
+    </div>
+</section>
+
+<section class="ride-grid">
+    {% for ride in rides %}
+        <article class="ride-card">
+            <h2>{{ ride.from_location }} to {{ ride.to_location }}</h2>
+            <p>Driver: {{ ride.name }}</p>
+            <p>{{ ride.ride_date }} at {{ ride.ride_time }}</p>
+            <p>{{ ride.seats }} seats available</p>
+            <strong>₹{{ ride.price }} per seat</strong>
+            <button type="button">Request Ride</button>
+        </article>
+    {% else %}
+        <p class="empty-state">No rides are available yet.</p>
+    {% endfor %}
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-header">
+    <div>
+        <p class="eyebrow">Dashboard</p>
+        <h1>Hello, {{ session["user_name"] }}</h1>
+    </div>
+    <a class="action-link" href="{{ url_for('post_ride') }}">Post a Ride</a>
+</section>
+
+<section class="ride-grid">
+    {% for ride in rides %}
+        <article class="ride-card">
+            <h2>{{ ride.from_location }} to {{ ride.to_location }}</h2>
+            <p>{{ ride.ride_date }} at {{ ride.ride_time }}</p>
+            <p>{{ ride.seats }} seats available</p>
+            <strong>₹{{ ride.price }} per seat</strong>
+        </article>
+    {% else %}
+        <p class="empty-state">You have not posted any rides yet.</p>
+    {% endfor %}
+</section>
+{% endblock %}
